@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models; 
+using Microsoft.OpenApi.Models;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -72,11 +72,19 @@ builder.Services.AddControllers()
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "UGTS API v1");
+    c.HeadContent = @"
+        <script>
+            if (!Object.hasOwn) {
+                Object.hasOwn = function(object, property) {
+                    return Object.prototype.hasOwnProperty.call(object, property);
+                };
+            }
+        </script>";
+});
 
 app.UseHttpsRedirection();
 app.UseAuthentication();

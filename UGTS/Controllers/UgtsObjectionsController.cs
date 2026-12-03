@@ -41,15 +41,15 @@ public class UgtsObjectionsController : ControllerBase
                 using var cmd = new NpgsqlCommand(query, connection);
 
                 cmd.Parameters.AddWithValue("@id", NpgsqlDbType.Uuid, externalRefNo);
-                cmd.Parameters.AddWithValue("@objection_id", NpgsqlDbType.Uuid, Guid.Parse(model.objection_id));
-                cmd.Parameters.AddWithValue("@ugts_reference_no", NpgsqlDbType.Uuid, Guid.Parse(model.ugts_reference_no));
-                cmd.Parameters.AddWithValue("@transaction_reference_no", NpgsqlDbType.Varchar, model.transaction_reference_no);
-                cmd.Parameters.AddWithValue("@customer_name", NpgsqlDbType.Varchar, model.customer_name);
+                cmd.Parameters.AddWithValue("@objection_id", NpgsqlDbType.Uuid, Guid.Parse(model.objectionId));
+                cmd.Parameters.AddWithValue("@ugts_reference_no", NpgsqlDbType.Uuid, Guid.Parse(model.ugtsReferenceNo));
+                cmd.Parameters.AddWithValue("@transaction_reference_no", NpgsqlDbType.Varchar, model.transactionReferenceNo);
+                cmd.Parameters.AddWithValue("@customer_name", NpgsqlDbType.Varchar, model.customerName);
                 cmd.Parameters.AddWithValue("@email", NpgsqlDbType.Varchar, model.email);
-                cmd.Parameters.AddWithValue("@telephone_number", NpgsqlDbType.Varchar, model.telephone_number);
+                cmd.Parameters.AddWithValue("@telephone_number", NpgsqlDbType.Varchar, model.telephoneNumber);
                 cmd.Parameters.AddWithValue("@plate", NpgsqlDbType.Varchar, model.plate);
-                cmd.Parameters.AddWithValue("@objection_status", NpgsqlDbType.Varchar, model.objection_status);
-                cmd.Parameters.AddWithValue("@objection_date", NpgsqlDbType.Timestamp, DateTime.Parse(model.objection_date));
+                cmd.Parameters.AddWithValue("@objection_status", NpgsqlDbType.Varchar, model.objectionStatus);
+                cmd.Parameters.AddWithValue("@objection_date", NpgsqlDbType.Timestamp, DateTime.Parse(model.objectionDate));
                 cmd.Parameters.AddWithValue("@description", NpgsqlDbType.Varchar, model.description);
 
                 var clientIdFromToken = User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value;

@@ -53,7 +53,7 @@ public class UgtsObjectionsController : ControllerBase
                 cmd.Parameters.AddWithValue("@description", NpgsqlDbType.Varchar, model.description);
 
                 var clientIdFromToken = User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value;
-                int companyId = clientIdFromToken == "ugts_client_asia" ? 216 : 212;
+                int companyId = clientIdFromToken == "ugts_client_asya" ? 216 : 212;
 
                 cmd.Parameters.AddWithValue("@company_id", NpgsqlDbType.Integer, companyId);
 

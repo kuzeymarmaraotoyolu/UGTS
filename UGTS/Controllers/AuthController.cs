@@ -25,7 +25,7 @@ public class AuthController : ControllerBase
         }
 
         var jwtSettings = _configuration.GetSection("JwtSettings");
-        var expectedClientSecret = jwtSettings["ClientSecret"];
+        var expectedClientSecret = jwtSettings[$"ClientSecrets:{model.client_id}"];
 
         var allowedClients = new[]
         {
@@ -33,7 +33,7 @@ public class AuthController : ControllerBase
             jwtSettings["Clients:Asia"] ?? "ugts_client_asya"
         };
 
-        if (string.IsNullOrEmpty(model.client_id) || !allowedClients.Contains(model.client_id) || model.client_secret != expectedClientSecret)
+        if (string.IsNullOrEmpty(model.client_id) || !allowedClients.Contains(model.client_id) || string.IsNullOrEmpty(expectedClientSecret) || model.client_secret != expectedClientSecret)
         {
             return Unauthorized(new { message = "Geçersiz Client ID veya Client Secret." });
         }

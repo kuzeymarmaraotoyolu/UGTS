@@ -17,37 +17,9 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("token")]
-    [Consumes("application/x-www-form-urlencoded", "application/json")]
-    public async Task<IActionResult> GenerateToken()
+    [Consumes("application/x-www-form-urlencoded")]
+    public IActionResult GenerateToken([FromForm] TokenRequestModel model)
     {
-        TokenRequestModel? model = null;
-
-        if (Request.HasFormContentType)
-        {
-            var form = await Request.ReadFormAsync();
-            model = new TokenRequestModel
-            {
-                grant_type = form["grant_type"].ToString(),
-                client_id = form["client_id"].ToString(),
-                client_secret = form["client_secret"].ToString()
-            };
-        }
-        else if (Request.ContentType != null && Request.ContentType.Contains("application/json", StringComparison.OrdinalIgnoreCase))
-        {
-            try
-            {
-                model = await Request.ReadFromJsonAsync<TokenRequestModel>();
-            }
-            catch
-            {
-                return BadRequest(new { message = "Geçersiz JSON formatı." });
-            }
-        }
-        else
-        {
-            return StatusCode(StatusCodes.Status415UnsupportedMediaType, new { message = "Desteklenmeyen Content-Type. application/x-www-form-urlencoded veya application/json kullanın." });
-        }
-
         if (model == null || model.grant_type != "client_credentials")
         {
             return BadRequest(new { message = "Geçersiz grant_type veya istek gövdesi." });

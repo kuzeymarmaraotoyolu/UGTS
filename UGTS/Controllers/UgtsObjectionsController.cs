@@ -45,8 +45,8 @@ public class UgtsObjectionsController : ControllerBase
                 cmd.Parameters.AddWithValue("@ugts_reference_no", NpgsqlDbType.Uuid, Guid.Parse(model.ugtsReferenceNo));
                 cmd.Parameters.AddWithValue("@transaction_reference_no", NpgsqlDbType.Varchar, model.transactionReferenceNo);
                 cmd.Parameters.AddWithValue("@customer_name", NpgsqlDbType.Varchar, model.customerName);
-                cmd.Parameters.AddWithValue("@email", NpgsqlDbType.Varchar, model.email);
-                cmd.Parameters.AddWithValue("@telephone_number", NpgsqlDbType.Varchar, model.telephoneNumber);
+                cmd.Parameters.AddWithValue("@email", NpgsqlDbType.Varchar, (object)model.email ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@telephone_number", NpgsqlDbType.Varchar, (object)model.telephoneNumber ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@plate", NpgsqlDbType.Varchar, model.plate);
                 cmd.Parameters.AddWithValue("@objection_status", NpgsqlDbType.Varchar, model.objectionStatus);
                 cmd.Parameters.AddWithValue("@objection_date", NpgsqlDbType.Timestamp, DateTime.Parse(model.objectionDate));

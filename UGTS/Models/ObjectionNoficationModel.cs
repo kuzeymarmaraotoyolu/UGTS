@@ -19,7 +19,7 @@ namespace UGTS.Models
         public string customerName { get; set; } = string.Empty;
 
         //[Required(ErrorMessage = "Email is required.")]
-        [EmailAddress(ErrorMessage = "Invalid email format.")]
+        //[EmailAddress(ErrorMessage = "Invalid email format.")]
         public string? email { get; set; }
 
         //[Required(ErrorMessage = "TelephoneNumber is required.")]
